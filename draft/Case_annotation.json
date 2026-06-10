@@ -1,0 +1,97 @@
+{
+  "sourceVideo": "抖音精选·了不起的2025影娱年终大赏 (BinMax9)",
+  "platform": "抖音 (Douyin / TikTok)",
+  "resolution": "720x960 (9:4 竖屏)",
+  "frameRate": 30,
+  "bgm": "未识别（单声道AAC，建议人工核实）",
+  "totalDuration": 49.0,
+  "totalShotCount": 27,
+  "avgShotInterval": 1.81,
+  "sceneDetectionThreshold": 0.35,
+  "segments": [
+    {
+      "id": "intro",
+      "label": "开场蓄力",
+      "startTime": 0,
+      "duration": 3.7,
+      "shotCount": 1,
+      "shotInterval": 3.7,
+      "emotion": "anticipation",
+      "beatDensity": "low",
+      "shotTimestamps": [0],
+      "subtitleContent": "///are you ready 準備好了嗎 去迎接屬於你的/2026.",
+      "_visualDescription": "Spider-Man（Tom Holland）穿蜘蛛侠服装走向镜头，黑暗背景强光逆光，叠加「/2026 COUNTDOWN TO///」水印，氛围神秘蓄力"
+    },
+    {
+      "id": "countdown",
+      "label": "倒数序列",
+      "startTime": 3.7,
+      "duration": 7.33,
+      "shotCount": 7,
+      "shotInterval": 1.05,
+      "emotion": "excitement",
+      "beatDensity": "high",
+      "shotTimestamps": [3.7, 5.0, 5.67, 6.5, 7.73, 9.3, 10.07],
+      "subtitleContent": "Five. / Four. / Three. / Two. / One. #Countdown",
+      "_visualDescription": "电影快切倒数，5→1逐帧叠字（Five. #Countdown...5 至 One. #Countdown...1），含派对狂欢、动作片爆炸粒子等画面，节奏极快"
+    },
+    {
+      "id": "verse1",
+      "label": "新年祝福",
+      "startTime": 11.03,
+      "duration": 10.74,
+      "shotCount": 7,
+      "shotInterval": 1.53,
+      "emotion": "warmth",
+      "beatDensity": "medium",
+      "shotTimestamps": [11.03, 12.67, 15.17, 18.7, 19.3, 20.27, 21.2],
+      "subtitleContent": "舉起酒杯/新年快樂 ///happy New.year",
+      "_visualDescription": "多段跨年庆祝场景：动漫双人轮廓仰望烟花、盖茨比年代舞会「舉起酒杯/新年快樂」、户外街头人群仰头欢呼，温暖金色色调"
+    },
+    {
+      "id": "chorus",
+      "label": "高潮爆发",
+      "startTime": 21.77,
+      "duration": 2.13,
+      "shotCount": 3,
+      "shotInterval": 0.71,
+      "emotion": "euphoria",
+      "beatDensity": "very_high",
+      "shotTimestamps": [21.77, 22.43, 23.17],
+      "_visualDescription": "全片节奏最密集段，0.7s/镜闪切三组画面，场景切换剧烈，视觉冲击感最强，对应BGM节拍高点"
+    },
+    {
+      "id": "bridge",
+      "label": "情感叙事",
+      "startTime": 23.9,
+      "duration": 16.6,
+      "shotCount": 7,
+      "shotInterval": 2.37,
+      "emotion": "nostalgic",
+      "beatDensity": "low",
+      "shotTimestamps": [23.9, 28.7, 31.77, 32.5, 36.57, 37.37, 39.9],
+      "subtitleContent": "讓我們一起/許個願望 · 我對我們的未來/充滿期待。",
+      "_visualDescription": "节奏放缓，情感深化：金色暖光许愿画面、波西米亚狂想曲式摇滚现场、森林青年欢呼「快看呐/look/at/that」、舞会情侣「我對我們的未來/充滿期待。」"
+    },
+    {
+      "id": "outro",
+      "label": "品牌收尾",
+      "startTime": 40.5,
+      "duration": 8.5,
+      "shotCount": 2,
+      "shotInterval": 4.25,
+      "emotion": "resolution",
+      "beatDensity": "low",
+      "shotTimestamps": [40.5, 43.0],
+      "subtitleContent": "抖音精选 跨年心愿 | 了不起的2025 影娱年终大赏",
+      "_visualDescription": "最终庆祝画面淡出后接品牌定版卡：黑底白字「抖音精选 跨年心愿 | 了不起的Awards 2025 影娱年终大赏」"
+    }
+  ],
+  "_notes": {
+    "totalDuration_note": "实测49s，非模板示例的88s，已按实际时长标注",
+    "shotTimestamps": "各段shotTimestamps为ffmpeg场景检测切点时刻（秒），threshold=0.35",
+    "shotCount": "各段shotCount = 该段检测到的切换点数量 = 该段镜头数",
+    "bgm_identification": "受限于工具，BGM未能自动识别，建议将音频上传至Shazam / AHA Music人工确认",
+    "sceneDetection": "使用ffmpeg select filter，scene_score阈值0.35，非连续帧间隔>0.5s去重后得27个镜头"
+  }
+}

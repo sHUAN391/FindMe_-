@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html><head></head>
+<body>
+
+<!--
+  爆款结构迁移引擎 — 2027 Happy New Year
+  主题: 准备好迎接你的 2027 了吗？
+  时长: 47.000s  尺寸: 1080×1920 (9:16 抖音竖版)  FPS: 30
+
+  ★ 所有切点来自 Case_analysis_full.json（人工验证的卡点）
+    BGM 用新 bgm_new.aac 替换，结构节奏与爆款完全一致
+
+  素材映射（sample/ 真实素材）:
+  · COUNTDOWN bg  → clip_cinematic.mp4   (20.23s  暗烛光走廊+烟花)
+  · VERSE1 clips  → clip_wishes.mp4      (12.07s  电影台词混剪)
+  · CHORUS-A      → clip_wish1.mp4       ( 2.21s  西装男)
+  · CHORUS-B      → clip_wish2.mp4       ( 1.58s  开心女生)
+  · CHORUS-C      → clip_wish3.mp4       ( 1.16s  古装女)
+  · BRIDGE clips  → clip_cinematic.mp4   (同上，FTC=0→10.17s + CYCLE)
+
+  6段结构（直接继承 Case 时间轴）:
+  ┌─ INTRO      0.000 →  3.700s  (3.70s)  动效开场
+  ├─ COUNTDOWN  3.700 → 11.033s  (7.33s)  5→4→3→2→1 + 白闪 + 黑场
+  ├─ VERSE1    11.033 → 21.767s (10.73s)  9 clips × 真实素材
+  ├─ CHORUS    21.767 → 23.900s  (2.13s)  3 快切
+  ├─ BRIDGE    23.900 → 40.500s (16.60s)  11 clips (前5真实+后6复用)
+  └─ OUTRO     40.500 → 47.000s  (6.50s)  定版收尾
+
+  Case 原版 shot timings (JSON verified):
+  [2]  3.700→5.000  cnt-5  (1.300s)
+  [3]  5.000→5.667  cnt-4  (0.667s)
+  [4]  5.667→6.500  cnt-3  (0.833s)
+  [5]  6.500→7.733  cnt-2  (1.233s)
+  [6]  7.733→9.300  cnt-1  (1.567s) ← 最长 = 最紧张
+  [7]  9.300→10.067 白闪   (0.767s)
+  [8] 10.067→11.033 黑场   (0.966s)
+  [9] 11.033→11.533  v1-a  (0.500s)  FTC=0.000
+  [10]11.533→12.667  v1-b  (1.134s)  FTC=0.500
+  [11]12.667→15.167  v1-c  (2.500s)  FTC=1.634  ← 字幕
+  [12]15.167→15.600  v1-d  (0.433s)  FTC=4.134
+  [13]15.600→18.700  v1-e  (3.100s)  FTC=4.567  ← 字幕
+  [14]18.700→19.300  v1-f  (0.600s)  FTC=7.667
+  [15]19.300→20.267  v1-g  (0.967s)  FTC=8.267
+  [16]20.267→21.200  v1-h  (0.933s)  FTC=9.234
+  [17]21.200→21.767  v1-i  (0.567s)  FTC=10.167
+  [18]21.767→22.433  cho-a (0.666s)
+  [19]22.433→23.167  cho-b (0.734s)
+  [20]23.167→23.900  cho-c (0.733s)
+  [21]23.900→24.867  br-a  (0.967s)  FTC=0.000
+  [22]24.867→28.700  br-b  (3.833s)  FTC=0.967  ← 字幕
+  [23]28.700→31.767  br-c  (3.067s)  FTC=4.800  ← 字幕
+  [24]31.767→32.500  br-d  (0.733s)  FTC=7.867
+  [25]32.500→34.067  br-e  (1.567s)  FTC=8.600
+  [26]34.067→36.567  br-f  (2.500s)  FTC=0.000  ← CYCLE 复用 字幕
+  [27]36.567→37.367  br-g  (0.800s)  FTC=2.500
+  [28]37.367→38.000  br-h  (0.633s)  FTC=3.300
+  [29]38.000→39.333  br-i  (1.333s)  FTC=3.933  ← 字幕
+  [30]39.333→39.900  br-j  (0.567s)  FTC=5.266
+  [31]39.900→40.500  br-k  (0.600s)  FTC=5.833
+
+  音频:
+  · track 25 — bgm_new.aac       0→47s        vol=0.38
+  · track 21 — clip_wishes.mp4   11.033→21.767  FTC=0, dur=10.734s  vol=0.72
+  · bridge    — clip_cinematic 无音轨，仅 BGM 覆盖
+-->
+
+<div data-hf-id="hf-root" data-composition-id="root" data-start="0" data-width="1080" data-height="1920">
+
+
+  <!-- ══════════════════════════════════════════════════════
+       TRACK 0 — 持久背景  (全程 47s)
+  ══════════════════════════════════════════════════════ -->
+  <div data-hf-id="hf-bg0" class="clip" id="bg"
+       data-start="0" data-duration="47" data-track-index="0"
+       style="position:absolute;inset:0;width:100%;height:100%;background:#08080f;overflow:hidden;z-index:0">
+    <div data-hf-id="hf-bg1" id="bg-glow-tl"
+         style="position:absolute;top:-12%;left:-12%;width:72%;height:52%;border-radius:50%;
+                background:radial-gradient(circle,rgba(124,58,237,.4) 0%,transparent 70%);pointer-events:none"></div>
+    <div data-hf-id="hf-bg2" id="bg-glow-br"
+         style="position:absolute;bottom:-10%;right:-12%;width:68%;height:48%;border-radius:50%;
+                background:radial-gradient(circle,rgba(212,168,67,.26) 0%,transparent 70%);pointer-events:none"></div>
+    <div data-hf-id="hf-bg3"
+         style="position:absolute;inset:0;
+                background:radial-gradient(ellipse at 50% 50%,transparent 50%,rgba(0,0,0,.55) 100%);
+                pointer-events:none"></div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       SEG 1 — INTRO  0.000 → 3.700s  (动效)
+  ══════════════════════════════════════════════════════ -->
+
+  <div data-hf-id="hf-igh" class="clip" id="intro-ghost"
+       data-start="0" data-duration="3.7" data-track-index="2"
+       style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+              z-index:1;pointer-events:none;overflow:hidden">
+    <span data-hf-id="hf-igs"
+          style="font-size:260px;font-weight:900;color:rgba(212,168,67,.07);
+                 letter-spacing:12px;font-family:'Arial Black',Arial,sans-serif;
+                 white-space:nowrap;user-select:none">2027</span>
+  </div>
+
+  <div data-hf-id="hf-ic" class="clip" id="intro-content"
+       data-start="0" data-duration="3.7" data-track-index="3"
+       style="position:absolute;inset:0;display:flex;flex-direction:column;
+              align-items:center;justify-content:center;gap:24px;z-index:10;padding:64px">
+    <div data-hf-id="hf-ip" id="intro-prefix"
+         style="font-family:'Courier New',monospace;font-size:22px;font-weight:700;
+                color:#d4a843;letter-spacing:6px;text-transform:uppercase">
+      /// ARE YOU READY?
+    </div>
+    <div data-hf-id="hf-iz" id="intro-zh"
+         style="font-size:68px;font-weight:900;color:#f0ede8;font-family:'Arial Black',Arial,sans-serif;
+                letter-spacing:4px;text-align:center;line-height:1.15">
+      准备好迎接你的
+    </div>
+    <div data-hf-id="hf-iy" id="intro-year"
+         style="font-size:144px;font-weight:900;color:#d4a843;font-family:'Arial Black',Arial,sans-serif;
+                letter-spacing:20px;line-height:1;text-align:center">
+      2027
+    </div>
+    <div data-hf-id="hf-is" id="intro-sub"
+         style="font-family:'Courier New',monospace;font-size:15px;
+                color:rgba(240,237,232,.5);letter-spacing:4px;text-align:center">
+      DOUYIN · 年终混剪 · 爆款结构迁移
+    </div>
+  </div>
+
+  <div data-hf-id="hf-il" class="clip" id="intro-line"
+       data-start="1.2" data-duration="2.5" data-track-index="4"
+       style="position:absolute;bottom:130px;left:50%;transform:translateX(-50%);
+              height:2px;background:#d4a843;z-index:11;border-radius:1px"></div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       TRANS-1  橙色闪帧  3.40 → 3.90s
+  ══════════════════════════════════════════════════════ -->
+  <div data-hf-id="hf-t1" class="clip" id="trans-1"
+       data-start="3.4" data-duration="0.7" data-track-index="9"
+       style="position:absolute;inset:0;background:#ea580c;z-index:30;pointer-events:none"></div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       SEG 2 — COUNTDOWN  3.700 → 11.033s
+       Case shot timings: 5(1.3s) 4(0.667s) 3(0.833s) 2(1.233s) 1(1.567s) + 白闪 + 黑场
+  ══════════════════════════════════════════════════════ -->
+
+  <!-- 倒数背景视频  clip_cinematic.mp4  FTC=0 → 7.333s (暗烛光走廊，烘托悬念) -->
+  <video data-hf-id="hf-cntv" class="clip" id="cnt-video-bg"
+         data-start="3.700" data-duration="7.333" data-track-index="1" data-media-start="0.000"
+         src="clip_cinematic.mp4" muted playsinline
+         style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;
+                filter:brightness(0.30) saturate(0.6)"></video>
+
+  <div data-hf-id="hf-cbg" class="clip" id="cnt-badge"
+       data-start="3.7" data-duration="7.333" data-track-index="4"
+       style="position:absolute;top:60px;right:48px;z-index:12;
+              font-family:'Courier New',monospace;font-size:13px;
+              color:rgba(240,237,232,.4);letter-spacing:3px">
+    /2027 COUNTDOWN TO///
+  </div>
+
+  <!-- 5  3.700 → 5.000  (1.300s) -->
+  <div data-hf-id="hf-c5" class="clip" id="cnt-5"
+       data-start="3.700" data-duration="1.300" data-track-index="3"
+       style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10">
+    <div data-hf-id="hf-c5b" style="position:absolute;inset:0;background:#ea580c;opacity:0.14"></div>
+    <div data-hf-id="hf-c5n" id="num-5"
+         style="font-size:380px;font-weight:900;color:#ea580c;font-family:'Arial Black',Arial,sans-serif;
+                line-height:1;text-shadow:0 0 80px rgba(234,88,12,.6)">5</div>
+    <div data-hf-id="hf-c5l" id="lbl-5"
+         style="font-family:'Courier New',monospace;font-size:20px;
+                color:rgba(240,237,232,.7);letter-spacing:5px;margin-top:-28px">/// Five. #Countdown</div>
+  </div>
+
+  <!-- 4  5.000 → 5.667  (0.667s) — Case 最短，超快闪切 -->
+  <div data-hf-id="hf-c4" class="clip" id="cnt-4"
+       data-start="5.000" data-duration="0.667" data-track-index="3"
+       style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10">
+    <div data-hf-id="hf-c4b" style="position:absolute;inset:0;background:#7c3aed;opacity:0.12"></div>
+    <div data-hf-id="hf-c4n" id="num-4"
+         style="font-size:380px;font-weight:900;color:#a78bfa;font-family:'Arial Black',Arial,sans-serif;
+                line-height:1;text-shadow:0 0 80px rgba(167,139,250,.5)">4</div>
+    <div data-hf-id="hf-c4l" id="lbl-4"
+         style="font-family:'Courier New',monospace;font-size:20px;
+                color:rgba(240,237,232,.7);letter-spacing:5px;margin-top:-28px">/// Four. #Countdown</div>
+  </div>
+
+  <!-- 3  5.667 → 6.500  (0.833s) -->
+  <div data-hf-id="hf-c3" class="clip" id="cnt-3"
+       data-start="5.667" data-duration="0.833" data-track-index="3"
+       style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10">
+    <div data-hf-id="hf-c3b" style="position:absolute;inset:0;background:#d4a843;opacity:0.10"></div>
+    <div data-hf-id="hf-c3n" id="num-3"
+         style="font-size:380px;font-weight:900;color:#d4a843;font-family:'Arial Black',Arial,sans-serif;
+                line-height:1;text-shadow:0 0 80px rgba(212,168,67,.5)">3</div>
+    <div data-hf-id="hf-c3l" id="lbl-3"
+         style="font-family:'Courier New',monospace;font-size:20px;
+                color:rgba(240,237,232,.7);letter-spacing:5px;margin-top:-28px">/// Three. #Countdown</div>
+  </div>
+
+  <!-- 2  6.500 → 7.733  (1.233s) -->
+  <div data-hf-id="hf-c2" class="clip" id="cnt-2"
+       data-start="6.500" data-duration="1.233" data-track-index="3"
+       style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10">
+    <div data-hf-id="hf-c2b" style="position:absolute;inset:0;background:#e11d48;opacity:0.12"></div>
+    <div data-hf-id="hf-c2n" id="num-2"
+         style="font-size:380px;font-weight:900;color:#fb7185;font-family:'Arial Black',Arial,sans-serif;
+                line-height:1;text-shadow:0 0 80px rgba(251,113,133,.5)">2</div>
+    <div data-hf-id="hf-c2l" id="lbl-2"
+         style="font-family:'Courier New',monospace;font-size:20px;
+                color:rgba(240,237,232,.7);letter-spacing:5px;margin-top:-28px">/// Two. #Countdown</div>
+  </div>
+
+  <!-- 1  7.733 → 9.300  (1.567s) — 最长，悬念最强 -->
+  <div data-hf-id="hf-c1" class="clip" id="cnt-1"
+       data-start="7.733" data-duration="1.567" data-track-index="3"
+       style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10">
+    <div data-hf-id="hf-c1b" style="position:absolute;inset:0;background:#f0ede8;opacity:0.07"></div>
+    <div data-hf-id="hf-c1n" id="num-1"
+         style="font-size:380px;font-weight:900;color:#f0ede8;font-family:'Arial Black',Arial,sans-serif;
+                line-height:1;text-shadow:0 0 100px rgba(240,237,232,.9)">1</div>
+    <div data-hf-id="hf-c1l" id="lbl-1"
+         style="font-family:'Courier New',monospace;font-size:20px;
+                color:rgba(240,237,232,.7);letter-spacing:5px;margin-top:-28px">/// One. #Countdown</div>
+  </div>
+
+  <!-- 白闪  9.300 → 10.067  (0.767s) — Case shot[7] 对应爆炸/粒子帧 -->
+  <div data-hf-id="hf-cf" class="clip" id="cnt-flash"
+       data-start="9.300" data-duration="0.767" data-track-index="9"
+       style="position:absolute;inset:0;background:#ffffff;z-index:29;pointer-events:none"></div>
+
+  <!-- 黑场  10.067 → 11.033  (0.966s) — Case shot[8] 转场入 verse1 -->
+  <div data-hf-id="hf-cb" class="clip" id="cnt-black"
+       data-start="10.067" data-duration="0.966" data-track-index="9"
+       style="position:absolute;inset:0;background:#000000;z-index:29;pointer-events:none"></div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       SEG 3 — VERSE1  11.033 → 21.767s  (9 clips, 顺序FTC)
+       连续原声轨 track 21: FTC=0, dur=10.734s
+  ══════════════════════════════════════════════════════ -->
+
+  <!-- 连续原声 (单 audio 元素，覆盖全段，不产生切换杂音) -->
+  <!-- verse1 原声: clip_wishes.mp4 电影对白，FTC=0→10.734s  (总长12.07s ✅) -->
+  <audio data-hf-id="hf-av1" class="clip" id="aud-v1"
+         data-start="11.033" data-duration="10.734" data-track-index="21"
+         data-media-start="0.000" data-volume="0.72"
+         src="clip_wishes.mp4"></audio>
+
+  <!-- [9] 11.033→11.533  0.500s  FTC=0.000 -->
+  <video data-hf-id="hf-v1a" class="clip" id="v1-s9"
+         data-start="11.033" data-duration="0.500" data-track-index="1" data-media-start="0.000"
+         src="clip_wishes.mp4" muted playsinline
+         style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2"></video>
+
+  <!-- [10] 11.533→12.667  1.134s  FTC=0.500 -->
+  <video data-hf-id="hf-v1b" class="clip" id="v1-s10"
+         data-start="11.533" data-duration="1.134" data-track-index="1" data-media-start="0.500"
+         src="clip_wishes.mp4" muted playsinline
+         style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2"></video>
+
+  <!-- [11] 12.667→15.167  2.500s  FTC=1.634  ← 字幕A -->
+  <video data-hf-id="hf-v1c" class="clip" id="v1-s11"
+         data-start="12.667" data-duration="2.500" data-track-index="1" data-media-start="1.634"
+         src="clip_wishes.mp4" muted playsinline
+         style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2"></video>
+
+  <!-- [12] 15.167→15.600  0.433s  FTC=4.134 -->
+  <video data-hf-id="hf-v1d" class="clip" id="v1-s12"
+         data-start="15.167" data-duration="0.433" data-track-index="1" data-media-start="4.134"
+         src="clip_wishes.mp4" muted playsinline
+         style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2"></video>
+
+  <!-- [13] 15.600→18.700  3.100s  FTC=4.567  ← 字幕B (最长镜头) -->
+  <video data-hf-id="hf-v1e" class="clip" id="v1-s13"
+         data-start="15.600" data-duration="3.100" data-track-index="1" data-media-start="4.567"
+         src="clip_wishes.mp4" muted playsinline
+         style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2"></video>
+
+  <!-- [14] 18.700→19.300  0.600s  FTC=7.667 -->
+  <video data-hf-id="hf-v1f" class="clip" id="v1-s14"
+         data-start="18.700" data-duration="0.600" data-track-index="1" data-media-start="7.667"
+         src="clip_wishes.mp4" muted playsinline
+         style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2"></video>
+
+  <!-- [15] 19.300→20.267  0.967s  FTC=8.267 -->
+  <video data-hf-id="hf-v1g" class="clip" id="v1-s15"
+         data-start="19.300" data-duration="0.967" data-track-index="1" data-media-start="8.267"
+         src="clip_wishes.mp4" muted playsinline
+         style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2"></video>
+
+  <!-- [16] 20.267→21.200  0.933s  FTC=9.234 -->
+  <video data-hf-id="hf-v1h" class="clip" id="v1-s16"
+         data-start="20.267" data-duration="0.933" data-track-index="1" data-media-start="9.234"
+         src="clip_wishes.mp4" muted playsinline
+         style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2"></video>
+
+  <!-- [17] 21.200→21.767  0.567s  FTC=10.167 -->
+  <video data-hf-id="hf-v1i" class="clip" id="v1-s17"
+         data-start="21.200" data-duration="0.567" data-track-index="1" data-media-start="10.167"
+         src="clip_wishes.mp4" muted playsinline
+         style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2"></video>
+
+  <!-- verse1 渐变遮罩 -->
+  <div data-hf-id="hf-v1ov" class="clip" id="v1-overlay"
+       data-start="11.033" data-duration="10.734" data-track-index="5"
+       style="position:absolute;inset:0;
+              background:linear-gradient(to top,rgba(0,0,0,.72) 0%,rgba(0,0,0,.12) 42%,transparent 68%);
+              z-index:5;pointer-events:none"></div>
+
+  <!-- SUB verse1-A  [11] 12.667→15.167  "舉起酒杯 新年快樂" -->
+  <div data-hf-id="hf-s1a" class="clip" id="sub-v1a"
+       data-start="12.667" data-duration="2.500" data-track-index="10"
+       style="position:absolute;bottom:200px;left:60px;z-index:20;opacity:0;pointer-events:none">
+    <div data-hf-id="hf-s1az" id="sub-v1a-zh"
+         style="font-size:58px;font-weight:900;color:#f0ede8;font-family:'Arial Black',Arial,sans-serif;
+                line-height:1.2;text-shadow:0 2px 16px rgba(0,0,0,.95),0 0 40px rgba(0,0,0,.7)">
+      舉起酒杯 新年快樂
+    </div>
+    <div data-hf-id="hf-s1ae" id="sub-v1a-en"
+         style="font-family:'Courier New',monospace;font-size:20px;color:rgba(240,237,232,.85);
+                letter-spacing:4px;margin-top:8px;text-shadow:0 1px 8px rgba(0,0,0,.95)">
+      ///happy New.year 2027
+    </div>
+  </div>
+
+  <!-- SUB verse1-B  [13] 15.600→18.700  "準備好迎接2027" -->
+  <div data-hf-id="hf-s1b" class="clip" id="sub-v1b"
+       data-start="15.600" data-duration="3.100" data-track-index="11"
+       style="position:absolute;bottom:200px;left:60px;z-index:20;opacity:0;pointer-events:none">
+    <div data-hf-id="hf-s1bz" id="sub-v1b-zh"
+         style="font-size:62px;font-weight:900;color:#f0ede8;font-family:'Arial Black',Arial,sans-serif;
+                line-height:1.2;text-shadow:0 2px 16px rgba(0,0,0,.95),0 0 40px rgba(0,0,0,.7)">
+      準備好迎接2027
+    </div>
+    <div data-hf-id="hf-s1be" id="sub-v1b-en"
+         style="font-family:'Courier New',monospace;font-size:20px;color:rgba(240,237,232,.85);
+                letter-spacing:4px;margin-top:8px;text-shadow:0 1px 8px rgba(0,0,0,.95)">
+      ///are you ready
+    </div>
+  </div>
+
+  <!-- verse1 水印 -->
+  <div data-hf-id="hf-v1wm" class="clip" id="v1-wm"
+       data-start="11.033" data-duration="10.734" data-track-index="7"
+       style="position:absolute;top:48px;left:40px;z-index:20;
+              font-family:'Courier New',monospace;font-size:13px;color:rgba(240,237,232,.55);letter-spacing:2px">
+    'HyperFrames'
+  </div>
+  <div data-hf-id="hf-v1bg" class="clip" id="v1-badge"
+       data-start="11.033" data-duration="10.734" data-track-index="8"
+       style="position:absolute;top:48px;right:40px;z-index:20;text-align:right;
+              font-family:'Courier New',monospace;font-size:13px;color:rgba(240,237,232,.55);letter-spacing:2px">
+    /2027<br data-hf-id="hf-v1br">COUNTDOWN TO///
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       TRANS-3  粉色闪帧  21.55 → 21.85s
+  ══════════════════════════════════════════════════════ -->
+  <div data-hf-id="hf-t3" class="clip" id="trans-3"
+       data-start="21.55" data-duration="0.5" data-track-index="9"
+       style="position:absolute;inset:0;background:#ec4899;z-index:30;pointer-events:none"></div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       SEG 4 — CHORUS  21.767 → 23.900s  (3快切 Case shot[18-20])
+  ══════════════════════════════════════════════════════ -->
+
+  <!-- [18] 21.767→22.433  0.666s  clip_wish1: 西装男 "you have my every good wish" -->
+  <video data-hf-id="hf-ca" class="clip" id="cho-a"
+         data-start="21.767" data-duration="0.666" data-track-index="1" data-media-start="0.000"
+         src="clip_wish1.mp4" muted playsinline
+         style="position:absolute;inset:0;width:112%;height:112%;margin:-6%;
+                object-fit:cover;z-index:2;filter:saturate(2) brightness(1.2)"></video>
+
+  <!-- [19] 22.433→23.167  0.734s  clip_wish2: 开心女生 "that is a good wish" -->
+  <video data-hf-id="hf-cb2" class="clip" id="cho-b"
+         data-start="22.433" data-duration="0.734" data-track-index="1" data-media-start="0.000"
+         src="clip_wish2.mp4" muted playsinline
+         style="position:absolute;inset:0;width:112%;height:112%;margin:-6%;
+                object-fit:cover;z-index:2;filter:saturate(2.2) contrast(1.15)"></video>
+
+  <!-- [20] 23.167→23.900  0.733s  clip_wish3: 古装女 "oh a good wish upon you" -->
+  <video data-hf-id="hf-cc" class="clip" id="cho-c"
+         data-start="23.167" data-duration="0.733" data-track-index="1" data-media-start="0.000"
+         src="clip_wish3.mp4" muted playsinline
+         style="position:absolute;inset:0;width:112%;height:112%;margin:-6%;
+                object-fit:cover;z-index:2;filter:saturate(2.5) brightness(1.3)"></video>
+
+  <!-- chorus 叠色 + "2027" 文字 -->
+  <div data-hf-id="hf-cfl" class="clip" id="chorus-flash"
+       data-start="21.767" data-duration="2.133" data-track-index="5"
+       style="position:absolute;inset:0;z-index:6;pointer-events:none;
+              background:linear-gradient(135deg,rgba(236,72,153,.30),rgba(124,58,237,.30))"></div>
+
+  <div data-hf-id="hf-ctx" class="clip" id="chorus-txt"
+       data-start="21.967" data-duration="1.800" data-track-index="6"
+       style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+              z-index:15;pointer-events:none">
+    <span data-hf-id="hf-cts"
+          style="font-size:144px;font-weight:900;color:rgba(240,237,232,.92);
+                 font-family:'Arial Black',Arial,sans-serif;letter-spacing:12px;
+                 text-shadow:0 0 60px rgba(236,72,153,.9)">2027</span>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       TRANS-4  黑场  23.70 → 24.05s
+  ══════════════════════════════════════════════════════ -->
+  <div data-hf-id="hf-t4" class="clip" id="trans-4"
+       data-start="23.70" data-duration="0.55" data-track-index="9"
+       style="position:absolute;inset:0;background:#000000;z-index:30;pointer-events:none"></div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       SEG 5 — BRIDGE  23.900 → 40.500s  (11 clips)
+       连续原声轨 track 22: FTC=0, dur=10.167s (覆盖 s21-s25 真实段)
+       s26-s31: CYCLE 复用，不再有原声
+  ══════════════════════════════════════════════════════ -->
+
+  <!-- bridge 无独立原声：clip_cinematic 无音频，仅 bgm_new.aac 撑氛围 -->
+
+  <!-- ── BRIDGE 真实段 (s21-s25)  clip_cinematic.mp4  FTC=0→10.167s ── -->
+  <!-- clip_cinematic: 20.23s 暗烛光走廊+烟花，完全覆盖 ✅ -->
+
+  <!-- [21] 23.900→24.867  0.967s  FTC=0.000 -->
+  <video data-hf-id="hf-b21" class="clip" id="br-s21"
+         data-start="23.900" data-duration="0.967" data-track-index="1" data-media-start="0.000"
+         src="clip_cinematic.mp4" muted playsinline
+         style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2"></video>
+
+  <!-- [22] 24.867→28.700  3.833s  FTC=0.967  ← 字幕C (长镜) -->
+  <video data-hf-id="hf-b22" class="clip" id="br-s22"
+         data-start="24.867" data-duration="3.833" data-track-index="1" data-media-start="0.967"
+         src="clip_cinematic.mp4" muted playsinline
+         style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2"></video>
+
+  <!-- [23] 28.700→31.767  3.067s  FTC=4.800  ← 字幕D -->
+  <video data-hf-id="hf-b23" class="clip" id="br-s23"
+         data-start="28.700" data-duration="3.067" data-track-index="1" data-media-start="4.800"
+         src="clip_cinematic.mp4" muted playsinline
+         style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2"></video>
+
+  <!-- [24] 31.767→32.500  0.733s  FTC=7.867 -->
+  <video data-hf-id="hf-b24" class="clip" id="br-s24"
+         data-start="31.767" data-duration="0.733" data-track-index="1" data-media-start="7.867"
+         src="clip_cinematic.mp4" muted playsinline
+         style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2"></video>
+
+  <!-- [25] 32.500→34.067  1.567s  FTC=8.600 -->
+  <video data-hf-id="hf-b25" class="clip" id="br-s25"
+         data-start="32.500" data-duration="1.567" data-track-index="1" data-media-start="8.600"
+         src="clip_cinematic.mp4" muted playsinline
+         style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2"></video>
+
+  <!-- ── BRIDGE CYCLE 复用段 (s26-s30)  clip_cinematic.mp4  FTC=0→6.433s ── -->
+  <!-- 用滤镜（sepia/desaturate）与真实段视觉区分 -->
+
+  <!-- [26] 34.067→36.567  2.500s  FTC=0.000  CYCLE★ sepia暖调 ← 字幕E -->
+  <video data-hf-id="hf-b26" class="clip" id="br-s26"
+         data-start="34.067" data-duration="2.500" data-track-index="1" data-media-start="0.000"
+         src="clip_cinematic.mp4" muted playsinline
+         style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;
+                filter:sepia(0.5) saturate(1.2) brightness(0.82)"></video>
+
+  <!-- [27] 36.567→37.367  0.800s  FTC=2.500  去饱和 -->
+  <video data-hf-id="hf-b27" class="clip" id="br-s27"
+         data-start="36.567" data-duration="0.800" data-track-index="1" data-media-start="2.500"
+         src="clip_cinematic.mp4" muted playsinline
+         style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;
+                filter:saturate(0.35) brightness(0.88)"></video>
+
+  <!-- [28] 37.367→38.000  0.633s  FTC=3.300 -->
+  <video data-hf-id="hf-b28" class="clip" id="br-s28"
+         data-start="37.367" data-duration="0.633" data-track-index="1" data-media-start="3.300"
+         src="clip_cinematic.mp4" muted playsinline
+         style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;
+                filter:saturate(0.30) brightness(0.85)"></video>
+
+  <!-- [29] 38.000→39.333  1.333s  FTC=3.933  ← 字幕F -->
+  <video data-hf-id="hf-b29" class="clip" id="br-s29"
+         data-start="38.000" data-duration="1.333" data-track-index="1" data-media-start="3.933"
+         src="clip_cinematic.mp4" muted playsinline
+         style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;
+                filter:saturate(0.25) brightness(0.80)"></video>
+
+  <!-- [30+31] 39.333→40.500  1.167s  FTC=5.266  合并两小镜 -->
+  <video data-hf-id="hf-b30" class="clip" id="br-s30"
+         data-start="39.333" data-duration="1.167" data-track-index="1" data-media-start="5.266"
+         src="clip_cinematic.mp4" muted playsinline
+         style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;
+                filter:brightness(0.72) contrast(1.1)"></video>
+
+  <!-- bridge 渐变遮罩 -->
+  <div data-hf-id="hf-brov" class="clip" id="br-overlay"
+       data-start="23.900" data-duration="16.600" data-track-index="5"
+       style="position:absolute;inset:0;
+              background:linear-gradient(to top,rgba(0,0,0,.72) 0%,rgba(0,0,0,.12) 45%,transparent 72%);
+              z-index:5;pointer-events:none"></div>
+
+  <!-- SUB bridge-C  [22] 24.867→28.700  "讓我們一起許個願望" -->
+  <div data-hf-id="hf-sbc" class="clip" id="sub-brc"
+       data-start="24.867" data-duration="3.833" data-track-index="10"
+       style="position:absolute;bottom:200px;left:60px;z-index:20;opacity:0;pointer-events:none">
+    <div data-hf-id="hf-sbcz" id="sub-brc-zh"
+         style="font-size:52px;font-weight:900;color:#f0ede8;font-family:'Arial Black',Arial,sans-serif;
+                line-height:1.2;text-shadow:0 2px 16px rgba(0,0,0,.95),0 0 40px rgba(0,0,0,.7)">
+      讓我們一起許個願望
+    </div>
+    <div data-hf-id="hf-sbce" id="sub-brc-en"
+         style="font-family:'Courier New',monospace;font-size:18px;color:rgba(240,237,232,.85);
+                letter-spacing:4px;margin-top:8px;text-shadow:0 1px 8px rgba(0,0,0,.95)">
+      /// let us make a wish
+    </div>
+  </div>
+
+  <!-- SUB bridge-D  [23] 28.700→31.767  "我對我們的未來 充滿期待" -->
+  <div data-hf-id="hf-sbd" class="clip" id="sub-brd"
+       data-start="28.700" data-duration="3.067" data-track-index="11"
+       style="position:absolute;bottom:200px;left:60px;z-index:20;opacity:0;pointer-events:none">
+    <div data-hf-id="hf-sbdz" id="sub-brd-zh"
+         style="font-size:48px;font-weight:900;color:#f0ede8;font-family:'Arial Black',Arial,sans-serif;
+                line-height:1.3;text-shadow:0 2px 16px rgba(0,0,0,.95),0 0 40px rgba(0,0,0,.7)">
+      我對我們的未來<br data-hf-id="hf-sbdbr">充滿期待
+    </div>
+    <div data-hf-id="hf-sbde" id="sub-brd-en"
+         style="font-family:'Courier New',monospace;font-size:17px;color:rgba(240,237,232,.85);
+                letter-spacing:3px;margin-top:8px;text-shadow:0 1px 8px rgba(0,0,0,.95)">
+      /// I'm excited for the future
+    </div>
+  </div>
+
+  <!-- SUB bridge-E  [26] 34.067→36.567  CYCLE段金色字 "帶著愛出發" -->
+  <div data-hf-id="hf-sbe" class="clip" id="sub-bre"
+       data-start="34.067" data-duration="2.500" data-track-index="12"
+       style="position:absolute;bottom:200px;left:60px;z-index:20;opacity:0;pointer-events:none">
+    <div data-hf-id="hf-sbez" id="sub-bre-zh"
+         style="font-size:58px;font-weight:900;color:#d4a843;font-family:'Arial Black',Arial,sans-serif;
+                line-height:1.2;text-shadow:0 2px 16px rgba(0,0,0,.95),0 0 40px rgba(212,168,67,.3)">
+      帶著愛出發
+    </div>
+    <div data-hf-id="hf-sbee" id="sub-bre-en"
+         style="font-family:'Courier New',monospace;font-size:18px;color:rgba(212,168,67,.9);
+                letter-spacing:4px;margin-top:8px;text-shadow:0 1px 8px rgba(0,0,0,.95)">
+      /// carry love into the new year
+    </div>
+  </div>
+
+  <!-- SUB bridge-F  [29] 38.000→39.333  "感謝這一年" -->
+  <div data-hf-id="hf-sbf" class="clip" id="sub-brf"
+       data-start="38.000" data-duration="1.333" data-track-index="13"
+       style="position:absolute;bottom:200px;left:60px;z-index:20;opacity:0;pointer-events:none">
+    <div data-hf-id="hf-sbfz" id="sub-brf-zh"
+         style="font-size:56px;font-weight:900;color:#f0ede8;font-family:'Arial Black',Arial,sans-serif;
+                line-height:1.2;text-shadow:0 2px 16px rgba(0,0,0,.95),0 0 40px rgba(0,0,0,.7)">
+      感謝這一年的相遇
+    </div>
+    <div data-hf-id="hf-sbfe" id="sub-brf-en"
+         style="font-family:'Courier New',monospace;font-size:17px;color:rgba(240,237,232,.85);
+                letter-spacing:4px;margin-top:8px;text-shadow:0 1px 8px rgba(0,0,0,.95)">
+      /// grateful for every moment
+    </div>
+  </div>
+
+  <!-- bridge 水印 -->
+  <div data-hf-id="hf-brwm" class="clip" id="br-wm"
+       data-start="23.900" data-duration="16.600" data-track-index="7"
+       style="position:absolute;top:48px;left:40px;z-index:20;
+              font-family:'Courier New',monospace;font-size:13px;color:rgba(240,237,232,.5);letter-spacing:2px">
+    'HyperFrames'
+  </div>
+  <div data-hf-id="hf-brbg" class="clip" id="br-badge"
+       data-start="23.900" data-duration="16.600" data-track-index="8"
+       style="position:absolute;top:48px;right:40px;z-index:20;text-align:right;
+              font-family:'Courier New',monospace;font-size:13px;color:rgba(240,237,232,.5);letter-spacing:2px">
+    /2027<br data-hf-id="hf-brbr">COUNTDOWN TO///
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       TRANS-5  黑场淡入  40.20 → 40.70s
+  ══════════════════════════════════════════════════════ -->
+  <div data-hf-id="hf-t5" class="clip" id="trans-5"
+       data-start="40.20" data-duration="0.8" data-track-index="9"
+       style="position:absolute;inset:0;background:#000000;z-index:30;pointer-events:none"></div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       SEG 6 — OUTRO  40.500 → 47.000s  (定版动效)
+  ══════════════════════════════════════════════════════ -->
+
+  <div data-hf-id="hf-oc" class="clip" id="outro-content"
+       data-start="40.500" data-duration="6.500" data-track-index="3"
+       style="position:absolute;inset:0;display:flex;flex-direction:column;
+              align-items:center;justify-content:center;gap:22px;z-index:10;padding:64px">
+
+    <div data-hf-id="hf-ol1" id="outro-line-top"
+         style="width:0;height:2px;background:#d4a843;border-radius:1px;margin-bottom:8px"></div>
+
+    <div data-hf-id="hf-oy" id="outro-year"
+         style="font-size:134px;font-weight:900;color:#d4a843;font-family:'Arial Black',Arial,sans-serif;
+                letter-spacing:20px;line-height:1">2027</div>
+
+    <div data-hf-id="hf-oe" id="outro-en"
+         style="font-family:'Courier New',monospace;font-size:36px;color:#f0ede8;
+                letter-spacing:8px;text-transform:uppercase;text-align:center">Happy New Year</div>
+
+    <div data-hf-id="hf-oz" id="outro-zh"
+         style="font-size:58px;font-weight:900;color:#f0ede8;font-family:'Arial Black',Arial,sans-serif;
+                letter-spacing:6px;text-align:center">新年快樂</div>
+
+    <div data-hf-id="hf-ol2" id="outro-line-bot"
+         style="width:0;height:1px;background:rgba(212,168,67,.5);border-radius:1px;margin-top:8px"></div>
+
+    <div data-hf-id="hf-ocr" id="outro-credits"
+         style="font-family:'Courier New',monospace;font-size:13px;
+                color:rgba(240,237,232,.35);letter-spacing:4px;margin-top:8px;
+                text-transform:uppercase;text-align:center">
+      爆款结构迁移引擎 · ByteDance · HyperFrames
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       FADE TO BLACK  44.800 → 47.000s
+  ══════════════════════════════════════════════════════ -->
+  <div data-hf-id="hf-fo" class="clip" id="fade-out"
+       data-start="44.800" data-duration="2.200" data-track-index="9"
+       style="position:absolute;inset:0;background:#000;z-index:40;opacity:0;pointer-events:none"></div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       TRACK 25 — BGM  bgm_new.aac  0 → 47s
+  ══════════════════════════════════════════════════════ -->
+  <audio data-hf-id="hf-bgm" class="clip" id="aud-bgm"
+         data-start="0" data-duration="47" data-track-index="25" data-volume="0.38"
+         src="bgm_new.aac"></audio>
+
+
+</div><!-- /root -->
+
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [data-composition-id="root"] { position: relative; overflow: hidden; font-family: Arial, Helvetica, sans-serif; }
+</style>
+
+
+<!-- ══════════════════════════════════════════════════════
+     GSAP  — 时间点直接来自 Case_analysis_full.json
+
+     关键边界:
+     intro end:      3.700s
+     countdown:      3.700 → 11.033s
+       5: 3.700→5.000  4: 5.000→5.667  3: 5.667→6.500
+       2: 6.500→7.733  1: 7.733→9.300
+       flash: 9.300→10.067   black: 10.067→11.033
+     verse1:        11.033 → 21.767s
+     chorus:        21.767 → 23.900s
+     bridge:        23.900 → 40.500s
+     outro:         40.500 → 47.000s
+══════════════════════════════════════════════════════ -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<script>
+(function () {
+  const tl = gsap.timeline({ paused: true });
+
+  // ─── STEP 0: hard-hide transient elements ──────────────
+  tl.set([
+    "#cnt-5","#cnt-4","#cnt-3","#cnt-2","#cnt-1","#cnt-badge",
+    "#cnt-flash","#cnt-black",
+    "#sub-v1a","#sub-v1b",
+    "#sub-brc","#sub-brd","#sub-bre","#sub-brf",
+    "#chorus-flash","#chorus-txt",
+    "#trans-1","#trans-3","#trans-4","#trans-5","#fade-out",
+    "#outro-content",
+  ], { opacity: 0 }, 0);
+
+
+  // ─── BACKGROUND breathing ─────────────────────────────
+  tl.to("#bg-glow-tl", {
+    scale:1.14, opacity:0.52, duration:2.2, ease:"sine.inOut",
+    repeat:Math.floor(47/4)-1, yoyo:true, transformOrigin:"center center"
+  }, 0);
+  tl.to("#bg-glow-br", {
+    scale:1.10, opacity:0.42, duration:2.7, ease:"sine.inOut",
+    repeat:Math.floor(47/5)-1, yoyo:true, transformOrigin:"center center"
+  }, 1.1);
+
+
+  // ─── SEG 1: INTRO  0 → 3.700s  (紧凑3.7s版) ──────────
+  tl.from("#intro-ghost",  { opacity:0, scale:0.92, duration:1.5, ease:"power2.out" }, 0.1);
+  tl.from("#intro-prefix", { x:-80, opacity:0, duration:0.38, ease:"expo.out" }, 0.2);
+  tl.from("#intro-zh",     { y:50, opacity:0, duration:0.42, ease:"back.out(1.5)" }, 0.55);
+  tl.from("#intro-year",   { scale:0.45, opacity:0, duration:0.5, ease:"back.out(2.5)" }, 0.9);
+  tl.from("#intro-sub",    { y:18, opacity:0, duration:0.32, ease:"power2.out" }, 1.35);
+  tl.to("#intro-line",     { width:260, duration:0.45, ease:"power3.out" }, 1.5);
+  // 3.4s 之前完成，让闪帧过渡干净
+  tl.set(["#intro-content","#intro-ghost","#intro-line"], { opacity:0 }, 3.38);
+
+
+  // ─── TRANS-1  orange flash ─────────────────────────────
+  tl.set("#trans-1", { opacity:1 }, 3.40);
+  tl.to("#trans-1",  { opacity:0, duration:0.28, ease:"power2.out" }, 3.72);
+  tl.set("#trans-1", { opacity:0 }, 4.05);
+
+
+  // ─── SEG 2: COUNTDOWN  3.700 → 11.033s ────────────────
+  tl.set("#cnt-badge", { opacity:1 }, 3.7);
+  tl.from("#cnt-badge", { x:36, duration:0.22, ease:"power2.out" }, 3.72);
+
+  // 5  3.700 → 5.000  (1.300s)
+  tl.set("#cnt-5",  { opacity:1 }, 3.700);
+  tl.from("#num-5", { y:-160, opacity:0, duration:0.15, ease:"power4.out" }, 3.72);
+  tl.from("#lbl-5", { y:18, opacity:0, duration:0.18, ease:"power2.out" }, 3.88);
+  tl.set("#cnt-5",  { opacity:0 }, 5.000);
+
+  // 4  5.000 → 5.667  (0.667s) — 超快，不需要入场动画
+  tl.set("#cnt-4",  { opacity:1 }, 5.000);
+  tl.from("#num-4", { y:-160, opacity:0, duration:0.12, ease:"power4.out" }, 5.012);
+  tl.set("#cnt-4",  { opacity:0 }, 5.667);
+
+  // 3  5.667 → 6.500  (0.833s)
+  tl.set("#cnt-3",  { opacity:1 }, 5.667);
+  tl.from("#num-3", { y:-160, opacity:0, duration:0.13, ease:"power4.out" }, 5.68);
+  tl.from("#lbl-3", { y:16, opacity:0, duration:0.15, ease:"power2.out" }, 5.82);
+  tl.set("#cnt-3",  { opacity:0 }, 6.500);
+
+  // 2  6.500 → 7.733  (1.233s)
+  tl.set("#cnt-2",  { opacity:1 }, 6.500);
+  tl.from("#num-2", { y:-160, opacity:0, duration:0.14, ease:"power4.out" }, 6.515);
+  tl.from("#lbl-2", { y:16, opacity:0, duration:0.16, ease:"power2.out" }, 6.67);
+  tl.set("#cnt-2",  { opacity:0 }, 7.733);
+
+  // 1  7.733 → 9.300  (1.567s) ← 最长，脉冲感
+  tl.set("#cnt-1",  { opacity:1 }, 7.733);
+  tl.from("#num-1", { scale:1.6, opacity:0, duration:0.20, ease:"back.out(2.5)" }, 7.748);
+  tl.from("#lbl-1", { y:16, opacity:0, duration:0.18, ease:"power2.out" }, 7.94);
+  // "1" 轻微脉冲（增加紧张感）
+  tl.to("#num-1",   { scale:1.06, duration:0.35, ease:"sine.inOut", yoyo:true, repeat:2 }, 8.1);
+  tl.set(["#cnt-1","#cnt-badge"], { opacity:0 }, 9.300);
+
+  // 白闪  9.300 → 10.067
+  tl.set("#cnt-flash", { opacity:1 }, 9.300);
+  tl.to("#cnt-flash",  { opacity:0, duration:0.65, ease:"power2.out" }, 9.35);
+  tl.set("#cnt-flash", { opacity:0 }, 10.00);
+
+  // 黑场  10.067 → 11.033
+  tl.set("#cnt-black", { opacity:1 }, 10.067);
+  tl.to("#cnt-black",  { opacity:0, duration:0.75, ease:"power3.out" }, 10.35);
+  tl.set("#cnt-black", { opacity:0 }, 11.10);
+
+
+  // ─── SEG 3: VERSE1  11.033 → 21.767s ─────────────────
+  tl.from("#v1-wm",    { x:-18, opacity:0, duration:0.25, ease:"power2.out" }, 11.1);
+  tl.from("#v1-badge", { x: 18, opacity:0, duration:0.25, ease:"power2.out" }, 11.1);
+
+  // SUB-A  [11] 12.667→15.167  出现在 12.85s
+  tl.set("#sub-v1a",    { opacity:1 }, 12.85);
+  tl.from("#sub-v1a-zh",{ y:26, opacity:0, duration:0.32, ease:"power3.out" }, 12.85);
+  tl.from("#sub-v1a-en",{ y:12, opacity:0, duration:0.26, ease:"power2.out" }, 13.02);
+  tl.set("#sub-v1a",    { opacity:0 }, 15.10);   // 硬切在下一镜之前
+
+  // SUB-B  [13] 15.600→18.700  出现在 15.78s
+  tl.set("#sub-v1b",    { opacity:1 }, 15.78);
+  tl.from("#sub-v1b-zh",{ y:26, opacity:0, duration:0.32, ease:"power3.out" }, 15.78);
+  tl.from("#sub-v1b-en",{ y:12, opacity:0, duration:0.26, ease:"power2.out" }, 15.96);
+  tl.set("#sub-v1b",    { opacity:0 }, 18.60);
+
+
+  // ─── TRANS-3  pink flash ──────────────────────────────
+  tl.set("#trans-3", { opacity:1 }, 21.55);
+  tl.to("#trans-3",  { opacity:0, duration:0.22, ease:"power2.out" }, 21.78);
+  tl.set("#trans-3", { opacity:0 }, 22.05);
+
+
+  // ─── SEG 4: CHORUS  21.767 → 23.900s ─────────────────
+  tl.set(["#chorus-flash","#chorus-txt"], { opacity:1 }, 21.767);
+  tl.from("#chorus-txt span", {
+    scale:1.5, opacity:0, duration:0.18, ease:"back.out(2.2)"
+  }, 21.98);
+  tl.set(["#chorus-flash","#chorus-txt"], { opacity:0 }, 23.900);
+
+
+  // ─── TRANS-4  black dip ───────────────────────────────
+  tl.set("#trans-4", { opacity:1 }, 23.70);
+  tl.to("#trans-4",  { opacity:0, duration:0.32, ease:"power2.out" }, 24.00);
+  tl.set("#trans-4", { opacity:0 }, 24.40);
+
+
+  // ─── SEG 5: BRIDGE  23.900 → 40.500s ─────────────────
+  tl.from("#br-wm",    { x:-18, opacity:0, duration:0.25, ease:"power2.out" }, 24.05);
+  tl.from("#br-badge", { x: 18, opacity:0, duration:0.25, ease:"power2.out" }, 24.05);
+
+  // SUB-C  [22] 24.867→28.700  出现在 25.05s
+  tl.set("#sub-brc",    { opacity:1 }, 25.05);
+  tl.from("#sub-brc-zh",{ y:26, opacity:0, duration:0.35, ease:"power3.out" }, 25.05);
+  tl.from("#sub-brc-en",{ y:12, opacity:0, duration:0.28, ease:"power2.out" }, 25.26);
+  tl.set("#sub-brc",    { opacity:0 }, 28.60);
+
+  // SUB-D  [23] 28.700→31.767  出现在 28.90s
+  tl.set("#sub-brd",    { opacity:1 }, 28.90);
+  tl.from("#sub-brd-zh",{ y:26, opacity:0, duration:0.35, ease:"power3.out" }, 28.90);
+  tl.from("#sub-brd-en",{ y:12, opacity:0, duration:0.28, ease:"power2.out" }, 29.12);
+  tl.set("#sub-brd",    { opacity:0 }, 31.65);
+
+  // SUB-E  [26] 34.067→36.567  CYCLE段，金色，出现在 34.25s
+  tl.set("#sub-bre",    { opacity:1 }, 34.25);
+  tl.from("#sub-bre-zh",{ y:26, opacity:0, duration:0.35, ease:"power3.out" }, 34.25);
+  tl.from("#sub-bre-en",{ y:12, opacity:0, duration:0.28, ease:"power2.out" }, 34.46);
+  tl.set("#sub-bre",    { opacity:0 }, 36.45);
+
+  // SUB-F  [29] 38.000→39.333  出现在 38.15s
+  tl.set("#sub-brf",    { opacity:1 }, 38.15);
+  tl.from("#sub-brf-zh",{ y:22, opacity:0, duration:0.30, ease:"power3.out" }, 38.15);
+  tl.from("#sub-brf-en",{ y:10, opacity:0, duration:0.24, ease:"power2.out" }, 38.34);
+  tl.set("#sub-brf",    { opacity:0 }, 39.25);
+
+
+  // ─── TRANS-5  black fade ──────────────────────────────
+  tl.set("#trans-5", { opacity:1 }, 40.20);
+  tl.to("#trans-5",  { opacity:0, duration:0.45, ease:"power2.out" }, 40.62);
+  tl.set("#trans-5", { opacity:0 }, 41.10);
+
+
+  // ─── SEG 6: OUTRO  40.500 → 47.000s ──────────────────
+  tl.set("#outro-content", { opacity:1 }, 40.60);
+  tl.to("#outro-line-top", { width:260, duration:0.48, ease:"power3.out" }, 40.80);
+  tl.from("#outro-year",   { scale:0.65, opacity:0, duration:0.55, ease:"back.out(1.8)" }, 41.05);
+  tl.from("#outro-en",     { y:30, opacity:0, duration:0.42, ease:"power3.out" }, 41.48);
+  tl.from("#outro-zh",     { y:24, opacity:0, duration:0.40, ease:"power2.out" }, 41.82);
+  tl.to("#outro-line-bot", { width:180, duration:0.38, ease:"power2.out" }, 42.12);
+  tl.from("#outro-credits",{ opacity:0, duration:0.45, ease:"power2.out" }, 42.40);
+
+
+  // ─── FADE TO BLACK  44.800 → 47.000s ─────────────────
+  tl.set("#fade-out", { opacity:1 }, 44.80);
+  tl.to("#fade-out",  { opacity:1, duration:2.0, ease:"power2.in" }, 44.80);
+
+
+  // ─── REGISTER ─────────────────────────────────────────
+  window.__timelines = window.__timelines || {};
+  window.__timelines["root"] = tl;
+}());
+</script>
+
+</body>
+</html>

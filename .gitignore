@@ -1,0 +1,51 @@
+# ── Node / Next.js ──────────────────────────────────────────
+node_modules/
+.next/
+out/
+.vercel/
+*.tsbuildinfo
+.npm-cache/
+npm-debug.log*
+
+# ── Claude / Agent internals ─────────────────────────────────
+.claude/
+.agents/
+.tmp-skills/
+
+# ── Hello render (HyperFrames test artifact) ────────────────
+hello-render/
+
+# ── Environment & Secrets ───────────────────────────────────
+.env
+.env.local
+.env.*.local
+
+# ── Video / Audio assets (too large for Git) ────────────────
+# Commit index.html and pipeline scripts only; source media stays local
+video/*.mp4
+video/*.aac
+video/*.mov
+video/.thumbnails
+video/.waveform-cache
+video/renders
+public/video/*.mp4
+public/video/*.aac
+public/case/*.mp4
+public/case/*.aac
+!public/video/index.html
+
+draft/sample/*.mp4
+draft/sample/*.mov
+draft/*.mp4
+draft/*.aac
+draft/keyframes
+draft/sample/generated
+draft/shot_detection_raw.json
+skills-lock.json
+
+# ── Pipeline outputs (regenerated) ──────────────────────────
+pipeline/output/*.json
+
+# ── OS junk ─────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
