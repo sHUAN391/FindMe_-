@@ -452,29 +452,29 @@ function GapTab() {
 
 // ─── Tab 4: 成片预览 ──────────────────────────────────────────────────────────
 function ResultTab() {
-  const iframeRef = useRef<HTMLIFrameElement>(null)
+  const videoRef = useRef<HTMLVideoElement>(null)
   const [playing, setPlaying] = useState(false)
-  const [elapsed, setElapsed]  = useState(0)
+  const [elapsed, setElapsed] = useState(0)
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
 
-  const playHF = () => {
-    const win = iframeRef.current?.contentWindow as (Window & { __timelines?: Record<string, { play: () => void; pause: (t?: number) => void }> }) | null
-    if (!win?.__timelines?.root) return
-    win.__timelines.root.play()
+  const playVideo = () => {
+    const v = videoRef.current
+    if (!v) return
+    v.play()
     setPlaying(true)
-    setElapsed(0)
+    if (timerRef.current) clearInterval(timerRef.current)
     timerRef.current = setInterval(() => {
-      setElapsed(e => {
-        if (e >= 47) { clearInterval(timerRef.current!); setPlaying(false); return 47 }
-        return e + 0.1
-      })
+      setElapsed(v.currentTime)
     }, 100)
   }
 
-  const resetHF = () => {
-    const win = iframeRef.current?.contentWindow as (Window & { __timelines?: Record<string, { play: () => void; pause: (t?: number) => void }> }) | null
-    if (win?.__timelines?.root) { win.__timelines.root.pause(0) }
-    setPlaying(false); setElapsed(0)
+  const resetVideo = () => {
+    const v = videoRef.current
+    if (!v) return
+    v.pause()
+    v.currentTime = 0
+    setPlaying(false)
+    setElapsed(0)
     if (timerRef.current) clearInterval(timerRef.current)
   }
 
@@ -496,31 +496,26 @@ function ResultTab() {
       {/* main layout: player (9:16) + stats */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, alignItems: 'start' }}>
 
-        {/* ── 9:16 HyperFrames player ── */}
+        {/* ── 9:16 成片预览播放器 ── */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           <p style={{ color: '#a1a1aa', fontSize: 12, margin: 0 }}>
-            HyperFrames 合成预览 · 1080×1920 (9:16 抖音竖版)
+            成片预览 · 1080×1920 (9:16 抖音竖版)
           </p>
 
-          {/* iframe container — scale 1080×1920 → fits ~340px wide */}
-          <div style={{ position: 'relative', width: 270, margin: '0 auto',
+          {/* native <video> — no iframe, no GPU compositing issues */}
+          <div style={{ width: 270, height: 480, margin: '0 auto',
             borderRadius: 18, overflow: 'hidden',
             border: '1px solid rgba(99,102,241,.4)',
             boxShadow: '0 0 40px rgba(99,102,241,.25)' }}>
-            <div style={{ position: 'relative', width: 1080, height: 1920,
-              transform: 'scale(0.25)', transformOrigin: 'top left',
-              pointerEvents: playing ? 'none' : 'auto' }}>
-              <iframe
-                ref={iframeRef}
-                src="/video/index.html"
-                width={1080}
-                height={1920}
-                style={{ border: 'none', display: 'block' }}
-                allow="autoplay"
-              />
-            </div>
-            {/* fixed height = 1920 * 0.25 = 480px */}
-            <div style={{ height: 480 }} />
+            <video
+              ref={videoRef}
+              src="/video/preview.mp4"
+              width={270}
+              height={480}
+              playsInline
+              onEnded={() => { setPlaying(false); if (timerRef.current) clearInterval(timerRef.current) }}
+              style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+            />
           </div>
 
           {/* progress bar */}
@@ -536,23 +531,21 @@ function ResultTab() {
 
           {/* controls */}
           <div style={{ display: 'flex', gap: 10 }}>
-            <button onClick={playHF} disabled={playing} style={{
-              flex: 1, background: playing ? 'rgba(99,102,241,.2)' : 'rgba(99,102,241,.85)',
+            <button onClick={playVideo} disabled={playing} style={{
+              flex: 1,
+              background: playing ? 'rgba(99,102,241,.2)' : 'rgba(99,102,241,.85)',
               border: '1px solid #6366f1', borderRadius: 8, color: '#fff',
               cursor: playing ? 'not-allowed' : 'pointer',
               fontSize: 13, fontWeight: 600, padding: '10px 0' }}>
               {playing ? '▶ 播放中…' : '▶  播放合成'}
             </button>
-            <button onClick={resetHF} style={{
+            <button onClick={resetVideo} style={{
               background: 'rgba(255,255,255,.05)', border: '1px solid rgba(255,255,255,.15)',
               borderRadius: 8, color: '#a1a1aa', cursor: 'pointer',
               fontSize: 13, padding: '10px 18px' }}>
               ↺
             </button>
           </div>
-          <p style={{ color: '#52525b', fontSize: 11, textAlign: 'center', margin: 0 }}>
-            点击"播放合成"后 iframe 内 GSAP 时间轴将从 0s 开始
-          </p>
         </div>
 
         {/* ── 右侧：对比数据 + 素材追踪 ── */}

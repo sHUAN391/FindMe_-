@@ -242,64 +242,66 @@
   ══════════════════════════════════════════════════════ -->
 
   <!-- 连续原声 (单 audio 元素，覆盖全段，不产生切换杂音) -->
-  <!-- verse1 原声: clip_wishes.mp4 电影对白，FTC=0→10.734s  (总长12.07s ✅) -->
+  <!-- verse1 原声: seq01.mp4 电影对白，FTC=0→10.734s  (总长12.07s ✅) -->
   <audio data-hf-id="hf-av1" class="clip" id="aud-v1"
          data-start="11.033" data-duration="10.734" data-track-index="21"
          data-media-start="0.000" data-volume="0.72"
-         src="clip_wishes.mp4"></audio>
+         src="seq01.mp4"></audio>
 
-  <!-- [9] 11.033→11.533  0.500s  FTC=0.000 -->
+  <!-- ── VERSE1 素材: one.mp4(4.72s) × Group-A / two.mp4(4.80s) × Group-B / three.mp4(3.00s) × Group-C ── -->
+
+  <!-- [9]  11.033→11.533  0.500s  src=one  FTC=0.000 -->
   <video data-hf-id="hf-v1a" class="clip" id="v1-s9"
          data-start="11.033" data-duration="0.500" data-track-index="1" data-media-start="0.000"
-         src="clip_wishes.mp4" muted playsinline
+         src="one.mp4" muted playsinline
          style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2"></video>
 
-  <!-- [10] 11.533→12.667  1.134s  FTC=0.500 -->
+  <!-- [10] 11.533→12.667  1.134s  src=one  FTC=0.500 -->
   <video data-hf-id="hf-v1b" class="clip" id="v1-s10"
          data-start="11.533" data-duration="1.134" data-track-index="1" data-media-start="0.500"
-         src="clip_wishes.mp4" muted playsinline
+         src="one.mp4" muted playsinline
          style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2"></video>
 
-  <!-- [11] 12.667→15.167  2.500s  FTC=1.634  ← 字幕A -->
+  <!-- [11] 12.667→15.167  2.500s  src=one  FTC=1.634  ← 字幕A -->
   <video data-hf-id="hf-v1c" class="clip" id="v1-s11"
          data-start="12.667" data-duration="2.500" data-track-index="1" data-media-start="1.634"
-         src="clip_wishes.mp4" muted playsinline
+         src="one.mp4" muted playsinline
          style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2"></video>
 
-  <!-- [12] 15.167→15.600  0.433s  FTC=4.134 -->
+  <!-- [12] 15.167→15.600  0.433s  src=one  FTC=4.134 -->
   <video data-hf-id="hf-v1d" class="clip" id="v1-s12"
          data-start="15.167" data-duration="0.433" data-track-index="1" data-media-start="4.134"
-         src="clip_wishes.mp4" muted playsinline
+         src="one.mp4" muted playsinline
          style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2"></video>
 
-  <!-- [13] 15.600→18.700  3.100s  FTC=4.567  ← 字幕B (最长镜头) -->
+  <!-- [13] 15.600→18.700  3.100s  src=two  FTC=0.000 (reset) ← 字幕B -->
   <video data-hf-id="hf-v1e" class="clip" id="v1-s13"
-         data-start="15.600" data-duration="3.100" data-track-index="1" data-media-start="4.567"
-         src="clip_wishes.mp4" muted playsinline
+         data-start="15.600" data-duration="3.100" data-track-index="1" data-media-start="0.000"
+         src="two.mp4" muted playsinline
          style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2"></video>
 
-  <!-- [14] 18.700→19.300  0.600s  FTC=7.667 -->
+  <!-- [14] 18.700→19.300  0.600s  src=two  FTC=3.100 -->
   <video data-hf-id="hf-v1f" class="clip" id="v1-s14"
-         data-start="18.700" data-duration="0.600" data-track-index="1" data-media-start="7.667"
-         src="clip_wishes.mp4" muted playsinline
+         data-start="18.700" data-duration="0.600" data-track-index="1" data-media-start="3.100"
+         src="two.mp4" muted playsinline
          style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2"></video>
 
-  <!-- [15] 19.300→20.267  0.967s  FTC=8.267 -->
+  <!-- [15] 19.300→20.267  0.967s  src=two  FTC=3.700 -->
   <video data-hf-id="hf-v1g" class="clip" id="v1-s15"
-         data-start="19.300" data-duration="0.967" data-track-index="1" data-media-start="8.267"
-         src="clip_wishes.mp4" muted playsinline
+         data-start="19.300" data-duration="0.967" data-track-index="1" data-media-start="3.700"
+         src="two.mp4" muted playsinline
          style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2"></video>
 
-  <!-- [16] 20.267→21.200  0.933s  FTC=9.234 -->
+  <!-- [16] 20.267→21.200  0.933s  src=three  FTC=0.000 (reset) -->
   <video data-hf-id="hf-v1h" class="clip" id="v1-s16"
-         data-start="20.267" data-duration="0.933" data-track-index="1" data-media-start="9.234"
-         src="clip_wishes.mp4" muted playsinline
+         data-start="20.267" data-duration="0.933" data-track-index="1" data-media-start="0.000"
+         src="three.mp4" muted playsinline
          style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2"></video>
 
-  <!-- [17] 21.200→21.767  0.567s  FTC=10.167 -->
+  <!-- [17] 21.200→21.767  0.567s  src=three  FTC=0.933 -->
   <video data-hf-id="hf-v1i" class="clip" id="v1-s17"
-         data-start="21.200" data-duration="0.567" data-track-index="1" data-media-start="10.167"
-         src="clip_wishes.mp4" muted playsinline
+         data-start="21.200" data-duration="0.567" data-track-index="1" data-media-start="0.933"
+         src="three.mp4" muted playsinline
          style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2"></video>
 
   <!-- verse1 渐变遮罩 -->
@@ -371,21 +373,21 @@
   <!-- [18] 21.767→22.433  0.666s  clip_wish1: 西装男 "you have my every good wish" -->
   <video data-hf-id="hf-ca" class="clip" id="cho-a"
          data-start="21.767" data-duration="0.666" data-track-index="1" data-media-start="0.000"
-         src="clip_wish1.mp4" muted playsinline
+         src="four2.mp4" muted playsinline
          style="position:absolute;inset:0;width:112%;height:112%;margin:-6%;
                 object-fit:cover;z-index:2;filter:saturate(2) brightness(1.2)"></video>
 
   <!-- [19] 22.433→23.167  0.734s  clip_wish2: 开心女生 "that is a good wish" -->
   <video data-hf-id="hf-cb2" class="clip" id="cho-b"
          data-start="22.433" data-duration="0.734" data-track-index="1" data-media-start="0.000"
-         src="clip_wish2.mp4" muted playsinline
+         src="five.mp4" muted playsinline
          style="position:absolute;inset:0;width:112%;height:112%;margin:-6%;
                 object-fit:cover;z-index:2;filter:saturate(2.2) contrast(1.15)"></video>
 
   <!-- [20] 23.167→23.900  0.733s  clip_wish3: 古装女 "oh a good wish upon you" -->
   <video data-hf-id="hf-cc" class="clip" id="cho-c"
          data-start="23.167" data-duration="0.733" data-track-index="1" data-media-start="0.000"
-         src="clip_wish3.mp4" muted playsinline
+         src="one.mp4" muted playsinline
          style="position:absolute;inset:0;width:112%;height:112%;margin:-6%;
                 object-fit:cover;z-index:2;filter:saturate(2.5) brightness(1.3)"></video>
 
@@ -426,70 +428,72 @@
   <!-- clip_cinematic: 20.23s 暗烛光走廊+烟花，完全覆盖 ✅ -->
 
   <!-- [21] 23.900→24.867  0.967s  FTC=0.000 -->
+  <!-- ── BRIDGE 素材: one(4.72s) / two(4.80s) / three(3.00s) / four2(3.00s) / five(3.25s) ── -->
+
+  <!-- [21] 23.900→24.867  0.967s  src=one   FTC=0.000 -->
   <video data-hf-id="hf-b21" class="clip" id="br-s21"
          data-start="23.900" data-duration="0.967" data-track-index="1" data-media-start="0.000"
-         src="clip_cinematic.mp4" muted playsinline
+         src="one.mp4" muted playsinline
          style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2"></video>
 
-  <!-- [22] 24.867→28.700  3.833s  FTC=0.967  ← 字幕C (长镜) -->
+  <!-- [22] 24.867→28.700  3.833s  src=two   FTC=0.000 (reset) ← 字幕C -->
   <video data-hf-id="hf-b22" class="clip" id="br-s22"
-         data-start="24.867" data-duration="3.833" data-track-index="1" data-media-start="0.967"
-         src="clip_cinematic.mp4" muted playsinline
+         data-start="24.867" data-duration="3.833" data-track-index="1" data-media-start="0.000"
+         src="two.mp4" muted playsinline
          style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2"></video>
 
-  <!-- [23] 28.700→31.767  3.067s  FTC=4.800  ← 字幕D -->
+  <!-- [23] 28.700→31.767  3.067s  src=five  FTC=0.000 (reset) ← 字幕D -->
   <video data-hf-id="hf-b23" class="clip" id="br-s23"
-         data-start="28.700" data-duration="3.067" data-track-index="1" data-media-start="4.800"
-         src="clip_cinematic.mp4" muted playsinline
+         data-start="28.700" data-duration="3.067" data-track-index="1" data-media-start="0.000"
+         src="five.mp4" muted playsinline
          style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2"></video>
 
-  <!-- [24] 31.767→32.500  0.733s  FTC=7.867 -->
+  <!-- [24] 31.767→32.500  0.733s  src=four2 FTC=0.000 (reset) -->
   <video data-hf-id="hf-b24" class="clip" id="br-s24"
-         data-start="31.767" data-duration="0.733" data-track-index="1" data-media-start="7.867"
-         src="clip_cinematic.mp4" muted playsinline
+         data-start="31.767" data-duration="0.733" data-track-index="1" data-media-start="0.000"
+         src="four2.mp4" muted playsinline
          style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2"></video>
 
-  <!-- [25] 32.500→34.067  1.567s  FTC=8.600 -->
+  <!-- [25] 32.500→34.067  1.567s  src=four2 FTC=0.733 -->
   <video data-hf-id="hf-b25" class="clip" id="br-s25"
-         data-start="32.500" data-duration="1.567" data-track-index="1" data-media-start="8.600"
-         src="clip_cinematic.mp4" muted playsinline
+         data-start="32.500" data-duration="1.567" data-track-index="1" data-media-start="0.733"
+         src="four2.mp4" muted playsinline
          style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2"></video>
 
-  <!-- ── BRIDGE CYCLE 复用段 (s26-s30)  clip_cinematic.mp4  FTC=0→6.433s ── -->
-  <!-- 用滤镜（sepia/desaturate）与真实段视觉区分 -->
+  <!-- ── BRIDGE CYCLE 段 (s26-s28)  src=one  FTC=0→3.933s  sepia暖调 ── -->
 
-  <!-- [26] 34.067→36.567  2.500s  FTC=0.000  CYCLE★ sepia暖调 ← 字幕E -->
+  <!-- [26] 34.067→36.567  2.500s  src=one  FTC=0.000  CYCLE★ ← 字幕E -->
   <video data-hf-id="hf-b26" class="clip" id="br-s26"
          data-start="34.067" data-duration="2.500" data-track-index="1" data-media-start="0.000"
-         src="clip_cinematic.mp4" muted playsinline
+         src="one.mp4" muted playsinline
          style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;
                 filter:sepia(0.5) saturate(1.2) brightness(0.82)"></video>
 
-  <!-- [27] 36.567→37.367  0.800s  FTC=2.500  去饱和 -->
+  <!-- [27] 36.567→37.367  0.800s  src=one  FTC=2.500 -->
   <video data-hf-id="hf-b27" class="clip" id="br-s27"
          data-start="36.567" data-duration="0.800" data-track-index="1" data-media-start="2.500"
-         src="clip_cinematic.mp4" muted playsinline
+         src="one.mp4" muted playsinline
          style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;
                 filter:saturate(0.35) brightness(0.88)"></video>
 
-  <!-- [28] 37.367→38.000  0.633s  FTC=3.300 -->
+  <!-- [28] 37.367→38.000  0.633s  src=one  FTC=3.300 -->
   <video data-hf-id="hf-b28" class="clip" id="br-s28"
          data-start="37.367" data-duration="0.633" data-track-index="1" data-media-start="3.300"
-         src="clip_cinematic.mp4" muted playsinline
+         src="one.mp4" muted playsinline
          style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;
                 filter:saturate(0.30) brightness(0.85)"></video>
 
-  <!-- [29] 38.000→39.333  1.333s  FTC=3.933  ← 字幕F -->
+  <!-- [29] 38.000→39.333  1.333s  src=two  FTC=0.000 (reset) ← 字幕F -->
   <video data-hf-id="hf-b29" class="clip" id="br-s29"
-         data-start="38.000" data-duration="1.333" data-track-index="1" data-media-start="3.933"
-         src="clip_cinematic.mp4" muted playsinline
+         data-start="38.000" data-duration="1.333" data-track-index="1" data-media-start="0.000"
+         src="two.mp4" muted playsinline
          style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;
                 filter:saturate(0.25) brightness(0.80)"></video>
 
-  <!-- [30+31] 39.333→40.500  1.167s  FTC=5.266  合并两小镜 -->
+  <!-- [30+31] 39.333→40.500  1.167s  src=two  FTC=1.333 -->
   <video data-hf-id="hf-b30" class="clip" id="br-s30"
-         data-start="39.333" data-duration="1.167" data-track-index="1" data-media-start="5.266"
-         src="clip_cinematic.mp4" muted playsinline
+         data-start="39.333" data-duration="1.167" data-track-index="1" data-media-start="1.333"
+         src="two.mp4" muted playsinline
          style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;
                 filter:brightness(0.72) contrast(1.1)"></video>
 
@@ -843,6 +847,68 @@
   // ─── REGISTER ─────────────────────────────────────────
   window.__timelines = window.__timelines || {};
   window.__timelines["root"] = tl;
+}());
+</script>
+
+<!-- ══════════════════════════════════════════════════════
+     MEDIA SYNC ENGINE
+     Syncs every <video class="clip"> and <audio class="clip">
+     to the GSAP timeline using data-start / data-duration /
+     data-media-start / data-volume attributes.
+══════════════════════════════════════════════════════ -->
+<script>
+(function () {
+  var clips = [];
+
+  function collectClips() {
+    document.querySelectorAll('video.clip, audio.clip').forEach(function (el) {
+      var start      = parseFloat(el.dataset.start      || 0);
+      var duration   = parseFloat(el.dataset.duration   || 0);
+      var mediaStart = parseFloat(el.dataset.mediaStart || 0);
+      var vol        = parseFloat(el.dataset.volume     || 1);
+      el.volume = isNaN(vol) ? 1 : vol;
+      clips.push({ el: el, start: start, end: start + duration, mediaStart: mediaStart });
+    });
+  }
+
+  // Called from parent page on user-gesture click to unlock autoplay
+  window.__playMedia = function () {
+    clips.forEach(function (c) {
+      c.el.currentTime = c.mediaStart;
+      c.el.play().then(function () { c.el.pause(); }).catch(function () {});
+    });
+  };
+
+  // rAF sync loop — runs every frame, keeps videos in lock-step with tl.time()
+  function syncLoop() {
+    var tl = window.__timelines && window.__timelines['root'];
+    if (!tl) { requestAnimationFrame(syncLoop); return; }
+
+    var t       = tl.time();
+    var running = !tl.paused();
+
+    clips.forEach(function (c) {
+      var inRange = (t >= c.start && t < c.end);
+      if (inRange) {
+        var want = c.mediaStart + (t - c.start);
+        // Re-seek if we've drifted > 150ms (handles scrub / loop)
+        if (Math.abs(c.el.currentTime - want) > 0.15) {
+          c.el.currentTime = want;
+        }
+        if (running && c.el.paused)  { c.el.play().catch(function () {}); }
+        if (!running && !c.el.paused) { c.el.pause(); }
+      } else {
+        if (!c.el.paused) { c.el.pause(); }
+      }
+    });
+
+    requestAnimationFrame(syncLoop);
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    collectClips();
+    requestAnimationFrame(syncLoop);
+  });
 }());
 </script>
 
