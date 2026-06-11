@@ -370,26 +370,52 @@ function MigrateTab() {
   )
 }
 
-// ─── Tab 3: Gap 识别 ──────────────────────────────────────────────────────────
+// ─── Tab 3: Gap 识别 + Wan T2V 补全 ──────────────────────────────────────────
+interface T2VGap {
+  id: string; label: string; segment: string; output: string
+  elementId: string; placeholder: string; prompt: string
+  generated: boolean; sizeMB: number
+}
+
 function GapTab() {
   const missing = (hnyData as any).missingSegments as any[]
+  const [t2vGaps,    setT2vGaps]    = useState<T2VGap[]>([])
+  const [t2vLoading, setT2vLoading] = useState(true)
+  const [polling,    setPolling]    = useState(false)
 
-  const strategies = [
-    { label: '结构重排',   desc: '降低缺失镜头依赖，调整段落顺序',        icon: '🔀' },
-    { label: '文案/字幕补全', desc: '用字幕文字代替画面表达',            icon: '✍️' },
-    { label: '包装补全',   desc: '标题条、卡点贴纸、转场填补节奏',         icon: '🎨' },
-    { label: 'AIGC 生成',  desc: '生成封面图/背景图/补充配音',            icon: '🤖' },
-    { label: '素材复用',   desc: '裁切重用已有镜头，局部放大、重排',        icon: '♻️' },
-  ]
+  // 拉取生成状态
+  const fetchStatus = async () => {
+    try {
+      const res  = await fetch('/api/t2v')
+      const data = await res.json()
+      setT2vGaps(data.gaps ?? [])
+    } catch { /* ignore */ } finally {
+      setT2vLoading(false)
+    }
+  }
+
+  useEffect(() => { fetchStatus() }, [])
+
+  // 生成完成前每 15s 自动刷新一次
+  useEffect(() => {
+    if (!polling) return
+    const id = setInterval(fetchStatus, 15_000)
+    return () => clearInterval(id)
+  }, [polling])
+
+  const generatedCount = t2vGaps.filter(g => g.generated).length
+  const allDone        = t2vGaps.length > 0 && generatedCount === t2vGaps.length
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+
+      {/* 原理说明 */}
       <div style={{ background: 'rgba(251,191,36,.08)', border: '1px solid rgba(251,191,36,.3)',
         borderRadius: 10, padding: '14px 18px' }}>
         <p style={{ color: '#fbbf24', fontSize: 13, margin: 0 }}>
           <strong>Gap 识别原理：</strong>
-          将样例结构的 6 个槽位与新内容的现有素材逐一匹配，
-          标记无法被当前素材直接填充的槽位为"GAP"，并给出补全策略。
+          将样例结构的 6 个槽位与新内容素材逐一匹配，
+          标记无法直接填充的位置为 GAP，并通过 Wan 2.7 T2V 生成定制素材补全。
         </p>
       </div>
 
@@ -409,21 +435,17 @@ function GapTab() {
                 ⚠ 素材缺口
               </span>
             </div>
-
             <div style={{ color: '#a1a1aa', fontSize: 13, lineHeight: 1.6,
               borderLeft: '3px solid rgba(239,68,68,.4)', paddingLeft: 12, marginBottom: 12 }}>
               {m.description}
             </div>
-
             <div style={{ background: 'rgba(16,185,129,.1)', border: '1px solid rgba(16,185,129,.3)',
               borderRadius: 8, padding: '10px 14px' }}>
-              <div style={{ color: '#10b981', fontSize: 11, fontWeight: 700,
-                marginBottom: 4 }}>💡 补全建议</div>
-              <div style={{ color: '#d1fae5', fontSize: 12, lineHeight: 1.6 }}>
-                {m.suggestion}
+              <div style={{ color: '#10b981', fontSize: 11, fontWeight: 700, marginBottom: 4 }}>
+                💡 补全建议
               </div>
+              <div style={{ color: '#d1fae5', fontSize: 12, lineHeight: 1.6 }}>{m.suggestion}</div>
             </div>
-
             <div style={{ color: '#71717a', fontSize: 11, marginTop: 10 }}>
               情绪：{EMOTION_ZH[m.emotion]} · 节奏密度：{BEAT_ZH[m.beatDensity]}
             </div>
@@ -431,19 +453,116 @@ function GapTab() {
         )
       })}
 
-      {/* strategy overview */}
-      <div>
-        <p style={{ color: '#a1a1aa', fontSize: 12, marginBottom: 12 }}>可用补全策略（当前成片采用：字幕补全 + 包装补全）</p>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-          {strategies.map(s => (
-            <div key={s.label} style={{ background: 'rgba(255,255,255,.05)',
-              border: '1px solid rgba(255,255,255,.12)', borderRadius: 8, padding: '10px 14px',
-              flex: '1 1 180px' }}>
-              <div style={{ fontSize: 18, marginBottom: 4 }}>{s.icon}</div>
-              <div style={{ color: '#fafafa', fontSize: 13, fontWeight: 600 }}>{s.label}</div>
-              <div style={{ color: '#71717a', fontSize: 11, marginTop: 3 }}>{s.desc}</div>
+      {/* ── Wan 2.7 T2V 补全面板 ── */}
+      <div style={{ background: 'rgba(99,102,241,.06)', border: '1px solid rgba(99,102,241,.35)',
+        borderRadius: 14, padding: 20 }}>
+
+        {/* 标题栏 */}
+        <div style={{ alignItems: 'center', display: 'flex', gap: 12, marginBottom: 16 }}>
+          <div style={{ fontSize: 22 }}>🎬</div>
+          <div>
+            <div style={{ color: '#fafafa', fontSize: 15, fontWeight: 700 }}>
+              Wan 2.7 T2V · Gap 自动补全
             </div>
-          ))}
+            <div style={{ color: '#71717a', fontSize: 11, marginTop: 2 }}>
+              阿里云 DashScope · 4 个 Gap 位置 · 并发生成 · 自动集成进 HyperFrames
+            </div>
+          </div>
+          {/* 总进度徽章 */}
+          <div style={{ marginLeft: 'auto', textAlign: 'right' }}>
+            <div style={{
+              background: allDone ? 'rgba(16,185,129,.2)' : 'rgba(99,102,241,.2)',
+              border: `1px solid ${allDone ? '#10b981' : '#6366f1'}`,
+              borderRadius: 8, color: allDone ? '#6ee7b7' : '#a5b4fc',
+              fontSize: 12, fontWeight: 700, padding: '4px 12px'
+            }}>
+              {t2vLoading ? '检测中…' : `${generatedCount} / ${t2vGaps.length} 已生成`}
+            </div>
+          </div>
+        </div>
+
+        {/* Gap 状态卡片列表 */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 16 }}>
+          {t2vLoading
+            ? <div style={{ color: '#52525b', fontSize: 13, textAlign: 'center', padding: 16 }}>
+                检测生成状态…
+              </div>
+            : t2vGaps.map(g => (
+              <div key={g.id} style={{
+                alignItems: 'flex-start', display: 'flex', gap: 12,
+                background: g.generated ? 'rgba(16,185,129,.08)' : 'rgba(255,255,255,.03)',
+                border: `1px solid ${g.generated ? 'rgba(16,185,129,.3)' : 'rgba(255,255,255,.1)'}`,
+                borderRadius: 10, padding: '12px 14px',
+              }}>
+                {/* 状态图标 */}
+                <div style={{ fontSize: 18, marginTop: 2, flexShrink: 0 }}>
+                  {g.generated ? '✅' : '⏳'}
+                </div>
+                {/* 内容 */}
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ alignItems: 'center', display: 'flex', gap: 8, marginBottom: 4 }}>
+                    <span style={{ color: '#fafafa', fontSize: 13, fontWeight: 600 }}>
+                      {g.label}
+                    </span>
+                    <span style={{ color: '#52525b', fontSize: 10 }}>{g.segment}</span>
+                    {g.generated && (
+                      <span style={{ color: '#6ee7b7', fontSize: 10, marginLeft: 'auto' }}>
+                        {g.sizeMB} MB · {g.output}
+                      </span>
+                    )}
+                  </div>
+                  <div style={{ color: '#71717a', fontSize: 11, lineHeight: 1.5,
+                    fontFamily: 'monospace', background: 'rgba(0,0,0,.25)',
+                    borderRadius: 4, padding: '4px 8px',
+                    overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    {g.prompt}
+                  </div>
+                  <div style={{ color: '#52525b', fontSize: 10, marginTop: 4 }}>
+                    id={g.elementId} · 占位素材: {g.placeholder} → <strong style={{ color: '#a5b4fc' }}>{g.output}</strong>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+
+        {/* 运行命令 */}
+        <div style={{ background: 'rgba(0,0,0,.4)', borderRadius: 8, padding: '10px 14px',
+          marginBottom: 14, fontFamily: 'monospace', fontSize: 12, color: '#a5b4fc' }}>
+          <div style={{ color: '#52525b', fontSize: 10, marginBottom: 4 }}>
+            # 在项目根目录运行（需在 .env.local 设置 DASHSCOPE_API_KEY）
+          </div>
+          <div>python3 pipeline/fill_gaps.py</div>
+          <div style={{ color: '#52525b', marginTop: 4 }}>
+            # 仅生成指定 gap：--gaps cnt_bg cho_a cho_b cho_c
+          </div>
+          <div style={{ color: '#52525b' }}>
+            # 跳过已存在文件：--skip-existing
+          </div>
+        </div>
+
+        {/* 操作按钮 */}
+        <div style={{ display: 'flex', gap: 10 }}>
+          <button
+            onClick={() => { fetchStatus(); setPolling(true) }}
+            style={{
+              flex: 1, background: 'rgba(99,102,241,.8)',
+              border: '1px solid #6366f1', borderRadius: 8,
+              color: '#fff', cursor: 'pointer', fontSize: 13, fontWeight: 600,
+              padding: '10px 0',
+            }}>
+            🔄  刷新状态
+          </button>
+          {allDone && (
+            <div style={{
+              alignItems: 'center', background: 'rgba(16,185,129,.15)',
+              border: '1px solid rgba(16,185,129,.4)', borderRadius: 8,
+              color: '#6ee7b7', display: 'flex', fontSize: 12, fontWeight: 600,
+              padding: '10px 16px',
+            }}>
+              ✅ 全部生成完成，成片已自动更新
+            </div>
+          )}
         </div>
       </div>
     </div>
